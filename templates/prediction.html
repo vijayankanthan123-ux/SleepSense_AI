@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sleep Analysis | SleepSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .prediction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .prediction-card {
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .result-item {
+            background: rgba(234,244,244,0.07);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .stress-card {
+            padding: 25px;
+        }
+
+        .stress-card.selected {
+            border: 2px solid var(--teal);
+            box-shadow: 0 0 20px rgba(53,198,176,0.18);
+        }
+
+        .prediction-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        @media screen and (max-width: 600px) {
+            .prediction-card {
+                padding: 22px !important;
+            }
+
+            .prediction-actions {
+                flex-direction: column;
+            }
+
+            .prediction-actions .btn {
+                width: 100%;
+                text-align: center;
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            SleepSense <span class="accent">AI.</span>
+        </a>
+
+        <ul class="nav-links">
+
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('home') }}#about">About</a></li>
+            <li><a href="{{ url_for('home') }}#features">Features</a></li>
+            <li><a href="{{ url_for('dashboard') }}">Analytics</a></li>
+            <li><a href="{{ url_for('student_dashboard') }}">My Dashboard</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+
+        </ul>
+
+        <span class="status">AI ANALYSIS</span>
+
+    </nav>
+
+
+    <!-- PREDICTION FORM -->
+    <section class="section">
+
+        <div class="container">
+
+            <div style="text-align:center; margin-bottom:40px;">
+
+                <span class="status">STUDENT WELLNESS ANALYSIS</span>
+
+                <h1 class="section-title" style="margin-top:20px;">
+                    Sleep & Lifestyle <span class="accent">Analysis</span>
+                </h1>
+
+                <p>
+                    Enter your information to explore your predicted stress category.
+                </p>
+
+            </div>
+
+
+            <form action="{{ url_for('predict') }}" method="POST">
+
+                <!-- PERSONAL INFORMATION -->
+                <div class="glass-card prediction-card">
+
+                    <h2>01. Personal Information</h2>
+
+                    <p style="margin:10px 0 25px;">
+                        Basic information
+                    </p>
+
+                    <div class="prediction-grid">
+
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input class="form-control" type="number"
+                                   name="age" min="1" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>BMI</label>
+                            <input class="form-control" type="number"
+                                   name="bmi" step="0.1"
+                                   min="10" max="80" required>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SLEEP INFORMATION -->
+                <div class="glass-card prediction-card">
+
+                    <h2>02. Sleep Information</h2>
+
+                    <p style="margin:10px 0 25px;">
+                        Your sleep patterns and habits
+                    </p>
+
+                    <div class="prediction-grid">
+
+                        <div class="form-group">
+                            <label>Sleep Duration (Hours)</label>
+                            <input class="form-control" type="number"
+                                   name="sleep_duration_hrs"
+                                   step="0.1" min="0" max="24" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>REM Sleep (%)</label>
+                            <input class="form-control" type="number"
+                                   name="rem_percentage"
+                                   step="0.1" min="0" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Deep Sleep (%)</label>
+                            <input class="form-control" type="number"
+                                   name="deep_sleep_percentage"
+                                   step="0.1" min="0" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Sleep Latency (Minutes)</label>
+                            <input class="form-control" type="number"
+                                   name="sleep_latency_mins"
+                                   step="0.1" min="0" max="1440" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Wake Episodes Per Night</label>
+                            <input class="form-control" type="number"
+                                   name="wake_episodes_per_night"
+                                   min="0" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nap Duration (Minutes)</label>
+                            <input class="form-control" type="number"
+                                   name="nap_duration_mins"
+                                   step="0.1" min="0" max="1440" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Weekend Sleep Difference (Hours)</label>
+                            <input class="form-control" type="number"
+                                   name="weekend_sleep_diff_hrs"
+                                   step="0.1" min="-24" max="24" required>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LIFESTYLE INFORMATION -->
+                <div class="glass-card prediction-card">
+
+                    <h2>03. Lifestyle Information</h2>
+
+                    <p style="margin:10px 0 25px;">
+                        Daily activities and habits
+                    </p>
+
+                    <div class="prediction-grid">
+
+                        <div class="form-group">
+                            <label>Caffeine Before Bed (mg)</label>
+                            <input class="form-control" type="number"
+                                   name="caffeine_mg_before_bed"
+                                   step="0.1" min="0" max="10000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Alcohol Before Bed (Units)</label>
+                            <input class="form-control" type="number"
+                                   name="alcohol_units_before_bed"
+                                   step="0.1" min="0" max="100" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Screen Time Before Bed (Minutes)</label>
+                            <input class="form-control" type="number"
+                                   name="screen_time_before_bed_mins"
+                                   step="0.1" min="0" max="1440" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Exercise Today</label>
+                            <select class="form-control"
+                                    name="exercise_day" required>
+                                <option value="">Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Steps Today</label>
+                            <input class="form-control" type="number"
+                                   name="steps_that_day"
+                                   min="0" max="100000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Shift Work</label>
+                            <select class="form-control"
+                                    name="shift_work" required>
+                                <option value="">Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Room Temperature (°C)</label>
+                            <input class="form-control" type="number"
+                                   name="room_temperature_celsius"
+                                   step="0.1" min="-20" max="60" required>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+                <div style="text-align:center; margin-top:35px;">
+
+                    <button type="submit" class="btn">
+                        Predict Stress Level →
+                    </button>
+
+                    <p style="margin-top:15px; font-size:0.85rem;">
+                        This tool provides an experimental prediction,
+                        not a medical diagnosis.
+                    </p>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESULT DASHBOARD -->
+    {% if prediction %}
+
+    <section class="section">
+
+        <div class="container">
+
+            <div style="text-align:center; margin-bottom:35px;">
+
+                <span class="status">ANALYSIS COMPLETED</span>
+
+                <h2 class="section-title" style="margin-top:18px;">
+                    Your Wellness <span class="accent">Results</span>
+                </h2>
+
+                <p>
+                    Your SVM model has generated a stress category prediction.
+                </p>
+
+            </div>
+
+
+            <!-- MAIN RESULT -->
+            <div class="glass-card"
+                 style="padding:45px 25px; text-align:center; margin-bottom:30px;">
+
+                <p style="letter-spacing:2px; font-size:0.85rem;">
+                    YOUR PREDICTED STRESS LEVEL
+                </p>
+
+                <h1 style="
+                    font-size:clamp(3rem, 8vw, 5rem);
+                    color:var(--teal);
+                    margin:20px 0;
+                ">
+                    {{ prediction | upper }}
+                </h1>
+
+                <span class="status">
+                    SVM PREDICTION RESULT
+                </span>
+
+                <p style="max-width:600px; margin:22px auto 0;">
+                    SleepSense AI has classified your submitted
+                    sleep and lifestyle information into the
+                    {{ prediction }} stress category.
+                </p>
+
+            </div>
+
+
+            <!-- STRESS CATEGORIES -->
+            <h3 style="margin-bottom:20px;">
+                Understanding the Categories
+            </h3>
+
+            <div class="result-grid">
+
+                <div class="glass-card stress-card
+                    {% if prediction == 'Low' %}selected{% endif %}">
+
+                    <h3 class="accent">LOW</h3>
+
+                    <p style="margin-top:10px;">
+                        Predicted category: Low stress.
+                    </p>
+
+                    {% if prediction == 'Low' %}
+                        <span class="status" style="margin-top:15px;">
+                            YOUR RESULT
+                        </span>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="glass-card stress-card
+                    {% if prediction == 'Medium' %}selected{% endif %}">
+
+                    <h3 class="accent">MEDIUM</h3>
+
+                    <p style="margin-top:10px;">
+                        Predicted category: Medium stress.
+                    </p>
+
+                    {% if prediction == 'Medium' %}
+                        <span class="status" style="margin-top:15px;">
+                            YOUR RESULT
+                        </span>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="glass-card stress-card
+                    {% if prediction == 'High' %}selected{% endif %}">
+
+                    <h3 class="accent">HIGH</h3>
+
+                    <p style="margin-top:10px;">
+                        Predicted category: High stress.
+                    </p>
+
+                    {% if prediction == 'High' %}
+                        <span class="status" style="margin-top:15px;">
+                            YOUR RESULT
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBMITTED INPUT SUMMARY -->
+            {% if input_data %}
+
+            <div class="glass-card" style="padding:30px;">
+
+                <h3 style="margin-bottom:20px;">
+                    Your Submitted Information
+                </h3>
+
+                <div class="result-grid">
+
+                    {% for feature, value in input_data.items() %}
+
+                    <div class="result-item">
+
+                        <p style="font-size:0.8rem;">
+                            {{ feature.replace('_', ' ').title() }}
+                        </p>
+
+                        <h3 style="margin-top:5px;">
+                            {{ value }}
+                        </h3>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ACTION BUTTONS -->
+            <div class="prediction-actions">
+
+                <a href="{{ url_for('prediction') }}" class="btn">
+                    Perform New Analysis →
+                </a>
+
+                <a href="{{ url_for('student_dashboard') }}"
+                   class="btn btn-outline">
+                    My Dashboard
+                </a>
+
+                <a href="{{ url_for('home') }}"
+                   class="btn btn-outline">
+                    Back to Home
+                </a>
+
+            </div>
+
+
+            <p style="text-align:center; font-size:0.82rem; margin-top:30px;">
+                This prediction is an experimental machine learning
+                result and is not a medical diagnosis or a clinical
+                measurement of stress.
+            </p>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- ERROR MESSAGE -->
+    {% if error %}
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="glass-card" style="padding:30px;">
+
+                <h3>Unable to Complete Prediction</h3>
+
+                <p style="margin-top:12px;">{{ error }}</p>
+
+                <a href="{{ url_for('prediction') }}"
+                   class="btn" style="margin-top:20px;">
+                    Try Again
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 SleepSense AI.
+            Student Sleep Quality and Stress Analysis.
+        </p>
+
+        <p style="margin-top:8px;">
+            An academic machine learning project.
+            Not a medical diagnostic tool.
+        </p>
+
+    </footer>
+
+</body>
+</html>

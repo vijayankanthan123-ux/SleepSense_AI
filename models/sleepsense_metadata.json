@@ -1,0 +1,38 @@
+{
+    "features": [
+        "age",
+        "bmi",
+        "sleep_duration_hrs",
+        "rem_percentage",
+        "deep_sleep_percentage",
+        "sleep_latency_mins",
+        "wake_episodes_per_night",
+        "caffeine_mg_before_bed",
+        "alcohol_units_before_bed",
+        "screen_time_before_bed_mins",
+        "exercise_day",
+        "steps_that_day",
+        "nap_duration_mins",
+        "shift_work",
+        "room_temperature_celsius",
+        "weekend_sleep_diff_hrs"
+    ],
+    "class_mapping": {
+        "Low": 0,
+        "Medium": 1,
+        "High": 2
+    },
+    "selected_model": "Tuned SVM",
+    "svm_parameters": {
+        "kernel": "rbf",
+        "C": 1,
+        "gamma": 0.1,
+        "class_weight": "balanced"
+    },
+    "ann_architecture": [
+        64,
+        32,
+        3
+    ],
+    "ann_dropout": 0.2
+}

@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction Details | SleepSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .detail-item {
+            padding: 18px;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            background: var(--glass-bg);
+        }
+
+        .detail-label {
+            color: var(--mist);
+            opacity: 0.75;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            color: var(--teal);
+            font-size: 1.15rem;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .result-heading {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .page-actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading {
+            margin-top: 35px;
+            margin-bottom: 10px;
+        }
+
+        .prediction-summary {
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-actions {
+                flex-direction: column;
+            }
+
+            .page-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .prediction-summary {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            SleepSense <span class="accent">AI</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('dashboard') }}">Analytics</a></li>
+            <li><a href="{{ url_for('prediction') }}">AI Prediction</a></li>
+            <li><a href="{{ url_for('student_dashboard') }}">My Dashboard</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Prediction Details -->
+    <section class="section">
+        <div class="container">
+
+            <div class="glass-card" style="padding:35px;">
+
+                <h1>
+                    Prediction <span class="accent">Details</span>
+                </h1>
+
+                <p>
+                    Review your previous SleepSense AI analysis and submitted data.
+                </p>
+
+                <!-- Prediction Result -->
+                <div class="glass-card prediction-summary">
+
+                    <h2 class="result-heading">
+                        AI Stress Prediction
+                    </h2>
+
+                    <h1 class="accent">
+                        {{ prediction.stress_level }} Stress
+                    </h1>
+
+                    <p>
+                        Prediction ID: #{{ prediction.prediction_id }}
+                    </p>
+
+                    <p>
+                        Analysis Date:
+                        {{ prediction.created_at.strftime('%d %B %Y, %I:%M %p') }}
+                    </p>
+
+                    <p style="margin-top:12px; opacity:0.75;">
+                        This result is an experimental machine learning prediction,
+                        not a medical diagnosis.
+                    </p>
+
+                </div>
+
+                <!-- Submitted Sleep Data -->
+                <h2 class="section-heading">
+                    Your Submitted <span class="accent">Sleep Data</span>
+                </h2>
+
+                <p>
+                    These are the measurements submitted when this prediction was generated.
+                </p>
+
+                <div class="details-grid">
+
+                    {% for feature, value in prediction.input_data.items() %}
+
+                        <div class="detail-item">
+
+                            <div class="detail-label">
+                                {{ feature.replace('_', ' ') | title }}
+                            </div>
+
+                            <div class="detail-value">
+
+                                {% if feature == 'exercise_day' %}
+                                    {{ 'Yes' if value == 1 else 'No' }}
+
+                                {% elif feature == 'shift_work' %}
+                                    {{ 'Yes' if value == 1 else 'No' }}
+
+                                {% else %}
+                                    {{ value }}
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="page-actions">
+
+                    <a href="{{ url_for('student_dashboard') }}" class="btn">
+                        Back to My Dashboard
+                    </a>
+
+                    <a href="{{ url_for('prediction') }}" class="btn btn-outline">
+                        New Sleep Analysis
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Standard Footer -->
+    <footer class="footer">
+        <p>
+            © 2026 SleepSense AI. Student Sleep Quality and Stress Analysis.
+        </p>
+        <p>
+            An academic machine learning project. Not a medical diagnostic tool.
+        </p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics Dashboard | SleepSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .analytics-card {
+            padding: 25px;
+            min-width: 0;
+        }
+
+        .analytics-card h2 {
+            font-size: 2rem;
+            margin-top: 12px;
+        }
+
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+        }
+
+        .distribution-item {
+            margin-bottom: 25px;
+        }
+
+        .distribution-label {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: rgba(234,244,244,0.12);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--teal);
+            border-radius: 20px;
+        }
+
+        @media screen and (max-width: 600px) {
+            .analytics-card {
+                padding: 20px;
+            }
+
+            .analytics-card h2 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            SleepSense <span class="accent">AI.</span>
+        </a>
+
+        <ul class="nav-links">
+
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('home') }}#about">About</a></li>
+            <li><a href="{{ url_for('home') }}#features">Features</a></li>
+            <li><a href="{{ url_for('dashboard') }}">Analytics</a></li>
+
+            {% if session.get('student_id') %}
+
+                <li>
+                    <a href="{{ url_for('student_dashboard') }}">
+                        My Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('prediction') }}">
+                        AI Prediction
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                </li>
+
+            {% else %}
+
+                <li>
+                    <a href="{{ url_for('login') }}">Login</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('register') }}">Sign Up</a>
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+        {% if session.get('student_id') %}
+
+            <a href="{{ url_for('student_dashboard') }}" class="btn">
+                My Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('register') }}" class="btn">
+                Get Started
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+
+    <!-- ANALYTICS DASHBOARD -->
+    <section class="section">
+
+        <div class="container">
+
+            <span class="status">SLEEPSENSE AI ANALYTICS</span>
+
+            <h1 class="section-title" style="margin-top:20px;">
+                Analytics <span class="accent">Dashboard</span>
+            </h1>
+
+            <p>
+                Explore student sleep patterns, stress categories
+                and machine learning performance.
+            </p>
+
+
+            <!-- OVERVIEW CARDS -->
+            <div class="analytics-grid" style="margin-top:35px;">
+
+                <div class="glass-card analytics-card">
+                    <p>Student Records</p>
+                    <h2 class="accent">14,851</h2>
+                    <p>Student subset from the dataset</p>
+                </div>
+
+                <div class="glass-card analytics-card">
+                    <p>Input Features</p>
+                    <h2 class="accent">16</h2>
+                    <p>Features used by the SVM model</p>
+                </div>
+
+                <div class="glass-card analytics-card">
+                    <p>Stress Categories</p>
+                    <h2 class="accent">3</h2>
+                    <p>Low, Medium and High</p>
+                </div>
+
+                <div class="glass-card analytics-card">
+                    <p>Selected Model</p>
+                    <h2 class="accent">SVM</h2>
+                    <p>RBF Kernel</p>
+                </div>
+
+            </div>
+
+
+            <!-- STRESS DISTRIBUTION -->
+            <div class="glass-card" style="padding:30px; margin-top:35px;">
+
+                <h2>Student Stress Distribution</h2>
+
+                <p style="margin:10px 0 25px;">
+                    Distribution of stress categories in the student dataset.
+                </p>
+
+                <div class="distribution-item">
+
+                    <div class="distribution-label">
+                        <strong>Low Stress</strong>
+                        <span>768 (5.17%)</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:5.17%;"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="distribution-item">
+
+                    <div class="distribution-label">
+                        <strong>Medium Stress</strong>
+                        <span>11,507 (77.48%)</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:77.48%;"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="distribution-item">
+
+                    <div class="distribution-label">
+                        <strong>High Stress</strong>
+                        <span>2,576 (17.35%)</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:17.35%;"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SLEEP AND LIFESTYLE INSIGHTS -->
+            <div style="margin-top:35px;">
+
+                <h2 style="margin-bottom:20px;">
+                    Sleep & Lifestyle Insights
+                </h2>
+
+                <div class="analytics-grid">
+
+                    <div class="glass-card analytics-card">
+                        <h3 class="accent">6.01 Hours</h3>
+                        <p style="margin-top:12px;">
+                            Average sleep duration among student records.
+                        </p>
+                    </div>
+
+                    <div class="glass-card analytics-card">
+                        <h3 class="accent">86.28 Minutes</h3>
+                        <p style="margin-top:12px;">
+                            Average screen time before bed.
+                        </p>
+                    </div>
+
+                    <div class="glass-card analytics-card">
+                        <h3 class="accent">5.87 / 10</h3>
+                        <p style="margin-top:12px;">
+                            Average student stress score in the dataset.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODEL PERFORMANCE -->
+            <div class="glass-card" style="padding:30px; margin-top:35px;">
+
+                <h2>Machine Learning Model Performance</h2>
+
+                <p style="margin:10px 0 25px;">
+                    Tuned Support Vector Machine evaluation
+                    on the held-out test set.
+                </p>
+
+                <div class="performance-grid">
+
+                    <div>
+                        <p>Accuracy</p>
+                        <h2 class="accent">52.84%</h2>
+                    </div>
+
+                    <div>
+                        <p>Macro Precision</p>
+                        <h2 class="accent">40.69%</h2>
+                    </div>
+
+                    <div>
+                        <p>Macro Recall</p>
+                        <h2 class="accent">47.61%</h2>
+                    </div>
+
+                    <div>
+                        <p>Macro F1-Score</p>
+                        <h2 class="accent">39.78%</h2>
+                    </div>
+
+                </div>
+
+                <p style="margin-top:25px;">
+                    Model configuration: RBF kernel, C = 1,
+                    gamma = 0.1, class_weight = balanced.
+                </p>
+
+            </div>
+
+
+            <!-- DISCLAIMER -->
+            <div class="glass-card" style="padding:25px; margin-top:35px;">
+
+                <h3>Important Information</h3>
+
+                <p style="margin-top:12px;">
+                    This dashboard presents results from a synthetic
+                    student dataset and an experimental machine learning
+                    project. The predictions are not clinical assessments
+                    and should not be used as medical diagnoses.
+                </p>
+
+            </div>
+
+
+            <!-- NAVIGATION ACTIONS -->
+            <div style="text-align:center; margin-top:35px;">
+
+                {% if session.get('student_id') %}
+
+                    <a href="{{ url_for('prediction') }}" class="btn">
+                        Start New Analysis
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('register') }}" class="btn">
+                        Get Started
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 SleepSense AI.
+            Student Sleep Quality and Stress Analysis.
+        </p>
+
+        <p style="margin-top:8px;">
+            An academic machine learning project.
+            Not a medical diagnostic tool.
+        </p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | SleepSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .history-table th,
+        .history-table td {
+            padding: 15px;
+        }
+
+        .history-table tbody tr {
+            border-top: 1px solid rgba(234, 244, 244, 0.2);
+        }
+
+        .history-table th {
+            color: var(--teal);
+        }
+
+        .history-table td {
+            vertical-align: middle;
+        }
+
+        .history-table .btn {
+            white-space: nowrap;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .history-wrapper {
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        @media screen and (max-width: 600px) {
+            .history-table th,
+            .history-table td {
+                padding: 12px;
+                font-size: 0.85rem;
+            }
+
+            .dashboard-actions {
+                flex-direction: column;
+            }
+
+            .dashboard-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            SleepSense <span class="accent">AI.</span>
+        </a>
+
+        <ul class="nav-links">
+
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('home') }}#about">About</a></li>
+            <li><a href="{{ url_for('home') }}#features">Features</a></li>
+            <li><a href="{{ url_for('dashboard') }}">Analytics</a></li>
+            <li><a href="{{ url_for('student_dashboard') }}">My Dashboard</a></li>
+            <li><a href="{{ url_for('prediction') }}">AI Prediction</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+
+        </ul>
+
+        <a href="{{ url_for('prediction') }}" class="btn">
+            New Analysis
+        </a>
+
+    </nav>
+
+
+    <!-- DASHBOARD CONTENT -->
+    <section class="section">
+
+        <div class="container">
+
+            <!-- WELCOME SECTION -->
+            <div class="glass-card" style="padding:35px;">
+
+                <span class="status">STUDENT DASHBOARD</span>
+
+                <h1 style="margin-top:20px;">
+                    Welcome, <span class="accent">{{ student_name }}</span>!
+                </h1>
+
+                <p>
+                    Manage your SleepSense AI account and review
+                    your previous sleep and stress analysis.
+                </p>
+
+                <!-- STUDENT INFORMATION -->
+                <div class="glass-card" style="padding:25px; margin-top:25px;">
+
+                    <h3>Student Information</h3>
+
+                    <div class="dashboard-grid">
+
+                        <div>
+                            <p class="detail-label">Full Name</p>
+                            <h3>{{ student_name }}</h3>
+                        </div>
+
+                        <div>
+                            <p class="detail-label">Email Address</p>
+                            <h3 style="overflow-wrap:anywhere;">
+                                {{ student_email }}
+                            </h3>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="dashboard-actions">
+
+                    <a href="{{ url_for('prediction') }}" class="btn">
+                        Start Sleep & Stress Analysis
+                    </a>
+
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline">
+                        View Analytics
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PREDICTION HISTORY -->
+            <div class="glass-card" style="padding:35px; margin-top:30px;">
+
+                <span class="status">YOUR ACTIVITY</span>
+
+                <h2 style="margin-top:20px;">
+                    My Prediction <span class="accent">History</span>
+                </h2>
+
+                <p>
+                    View your previous AI sleep and stress analysis results.
+                </p>
+
+                {% if prediction_history %}
+
+                    <div class="history-wrapper">
+
+                        <table class="history-table">
+
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Stress Level</th>
+                                    <th>Analysis Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for item in prediction_history %}
+
+                                    <tr>
+
+                                        <td>{{ loop.index }}</td>
+
+                                        <td>
+
+                                            {% if item.stress_level == 'Low' %}
+                                                <span class="status">Low Stress</span>
+
+                                            {% elif item.stress_level == 'Medium' %}
+                                                <span class="status">Medium Stress</span>
+
+                                            {% else %}
+                                                <span class="status">High Stress</span>
+                                            {% endif %}
+
+                                        </td>
+
+                                        <td>
+                                            {{ item.created_at.strftime('%d %B %Y, %I:%M %p') }}
+                                        </td>
+
+                                        <td>
+                                           <a href="{{ url_for('prediction_details', prediction_id=item.prediction_id) }}"
+                                              class="btn btn-outline">
+                                                 View Details
+                                           </a>
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                {% else %}
+
+                    <div style="text-align:center; padding:35px 10px;">
+
+                        <h3>No Prediction History Yet</h3>
+
+                        <p style="margin:15px 0;">
+                            You have not completed any sleep and stress analysis.
+                        </p>
+
+                        <a href="{{ url_for('prediction') }}" class="btn">
+                            Start Your First Analysis
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 SleepSense AI.
+            Student Sleep Quality and Stress Analysis.
+        </p>
+
+        <p style="margin-top:8px;">
+            An academic machine learning project.
+            Not a medical diagnostic tool.
+        </p>
+
+    </footer>
+
+</body>
+</html>

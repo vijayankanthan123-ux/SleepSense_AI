@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SleepSense AI | Student Wellness</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            SleepSense <span class="accent">AI.</span>
+        </a>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="{{ url_for('home') }}">Home</a>
+            </li>
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+
+            <li>
+                <a href="#features">Features</a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('dashboard') }}">Analytics</a>
+            </li>
+
+            {% if session.get('student_id') %}
+
+                <li>
+                    <a href="{{ url_for('student_dashboard') }}">
+                        My Dashboard
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('prediction') }}">
+                        AI Prediction
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('logout') }}">
+                        Logout
+                    </a>
+                </li>
+
+            {% else %}
+
+                <li>
+                    <a href="{{ url_for('login') }}">Login</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('register') }}">Sign Up</a>
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+        {% if session.get('student_id') %}
+
+            <a href="{{ url_for('student_dashboard') }}" class="btn">
+                My Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('register') }}" class="btn">
+                Get Started
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="section">
+
+        <div class="container">
+
+            <div class="glass-card"
+                 style="padding:70px 35px; text-align:center;">
+
+                <span class="status">
+                    AI-POWERED STUDENT WELLNESS
+                </span>
+
+                <h1 style="
+                    font-size: clamp(2.5rem, 6vw, 4.5rem);
+                    margin: 25px 0;
+                ">
+
+                    Understand Your Sleep.
+                    <br>
+
+                    <span class="accent">
+                        Understand Your Stress.
+                    </span>
+
+                </h1>
+
+                <p style="
+                    max-width:650px;
+                    margin:0 auto 30px;
+                    font-size:1.1rem;
+                ">
+
+                    SleepSense AI helps students explore the
+                    relationship between sleep habits and stress
+                    through machine learning.
+
+                </p>
+
+                {% if session.get('student_id') %}
+
+                    <a href="{{ url_for('prediction') }}" class="btn">
+                        Start Sleep Analysis
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('register') }}" class="btn">
+                        Get Started
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+
+        <div class="container">
+
+            <div style="text-align:center; margin-bottom:40px;">
+
+                <span class="status">ABOUT OUR PROJECT</span>
+
+                <h2 class="section-title" style="margin-top:18px;">
+                    Your Sleep Matters.
+                </h2>
+
+                <p>
+                    Discover how sleep-related habits can relate
+                    to student stress levels.
+                </p>
+
+            </div>
+
+            <div class="glass-card" style="padding:35px;">
+
+                <h3 style="margin-bottom:15px;">
+                    What is SleepSense AI?
+                </h3>
+
+                <p>
+                    SleepSense AI is a student-focused machine
+                    learning project designed to analyse selected
+                    sleep and lifestyle information and predict
+                    stress categories.
+                </p>
+
+                <p style="margin-top:15px;">
+                    The system uses a trained Support Vector
+                    Machine (SVM) model to classify predicted
+                    stress levels as Low, Medium or High.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="section" id="features">
+
+        <div class="container">
+
+            <div style="text-align:center; margin-bottom:40px;">
+
+                <span class="status">OUR CAPABILITIES</span>
+
+                <h2 class="section-title" style="margin-top:18px;">
+                    Explore Our Features
+                </h2>
+
+            </div>
+
+            <div style="
+                display:grid;
+                grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+                gap:25px;
+            ">
+
+                <div class="glass-card" style="padding:30px;">
+
+                    <h3>01. Sleep Analysis</h3>
+
+                    <p style="margin-top:15px;">
+                        Explore sleep duration, sleep patterns
+                        and lifestyle information.
+                    </p>
+
+                </div>
+
+                <div class="glass-card" style="padding:30px;">
+
+                    <h3>02. AI Prediction</h3>
+
+                    <p style="margin-top:15px;">
+                        Use our trained machine learning model
+                        to predict a stress category.
+                    </p>
+
+                </div>
+
+                <div class="glass-card" style="padding:30px;">
+
+                    <h3>03. Wellness Insights</h3>
+
+                    <p style="margin-top:15px;">
+                        View your prediction and understand
+                        selected sleep-related indicators.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div style="text-align:center; margin-top:35px;">
+
+                <a href="{{ url_for('dashboard') }}" class="btn btn-outline">
+                    Explore Analytics
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 SleepSense AI.
+            Student Sleep Quality and Stress Analysis.
+        </p>
+
+        <p style="margin-top:8px;">
+            An academic machine learning project.
+            Not a medical diagnostic tool.
+        </p>
+
+    </footer>
+
+</body>
+</html>
